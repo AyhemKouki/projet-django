@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}EcoPoints – Home{% endblock %}
+
+{% block content %}
+<section class="hero-ep bg-ep-soft py-5">
+  <div class="container text-center">
+    <h1 class="display-4 fw-bold mb-3">Make Tunisia Greener Together</h1>
+    <p class="lead mb-4">Report pollution, earn EcoPoints, and compete for rewards.</p>
+    <div class="d-flex gap-2 justify-content-center">
+      <a class="btn btn-ep-primary btn-lg" href="{% url 'reports:submit_report' %}">Submit a Report</a>
+      <a class="btn btn-ep-outline btn-lg" href="{% url 'reports:index' %}">View Reports</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">How it Works</h2>
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <i class="bi bi-camera-fill fs-1 text-ep-primary"></i>
+        <h3>1. Report</h3>
+        <p>Spot pollution and upload a photo with your location.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-check2-circle fs-1 text-ep-primary"></i>
+        <h3>2. Verify</h3>
+        <p>Our team reviews and marks it for cleanup.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-gift-fill fs-1 text-ep-primary"></i>
+        <h3>3. Earn</h3>
+        <p>Collect points and redeem them for rewards!</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}EcoPoints – {{ report.title }}{% endblock %}
+
+{% block content %}
+<section class="py-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h1 class="h3 fw-bold mb-0">{{ report.title }}</h1>
+              <span class="badge {{ report.status_badge_class }} text-{{ report.status_text_color|lower }}"
+                    style="background-color: {{ report.status_bg_color }};">
+                {{ report.status|capfirst }}
+              </span>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <small class="text-secondary d-block">Category</small>
+                <span class="badge bg-ep-soft text-success">{{ report.category.name }}</span>
+              </div>
+              <div class="col-md-6">
+                <small class="text-secondary d-block">Reporter</small>
+                {{ report.reporter.get_full_name|default:report.reporter.username }}
+              </div>
+              <div class="col-md-6">
+                <small class="text-secondary d-block">Submitted</small>
+                {{ report.created_at|date:"d M Y H:i" }}
+              </div>
+              <div class="col-md-6">
+                <small class="text-secondary d-block">Location</small>
+                {{ report.address|default:"Not provided" }}
+              </div>
+            </div>
+
+            <p class="text-secondary">{{ report.description|linebreaks }}</p>
+
+            <hr class="my-4">
+
+            <h2 class="h5 fw-bold">Location coordinates</h2>
+            <div class="d-flex gap-4 text-center">
+              <div class="p-3 bg-ep-soft rounded-3">
+                <div class="fw-bold">{{ report.latitude_display }}</div>
+                <small class="text-secondary">Latitude</small>
+              </div>
+              <div class="p-3 bg-ep-soft rounded-3">
+                <div class="fw-bold">{{ report.longitude_display }}</div>
+                <small class="text-secondary">Longitude</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% if report.photograph %}
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+              <h2 class="h5 fw-bold mb-3">Incident photograph</h2>
+              <img src="{{ report.photograph.url }}" alt="{{ report.title }}"
+                   class="img-fluid rounded-3" style="max-height: 400px; object-fit: cover; width: 100%;">
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3">Report details</h2>
+            <ul class="list-unstyled mb-0">
+              <li class="d-flex justify-content-between mb-2">
+                <span class="text-secondary">Report ID</span>
+                <span class="fw-semibold">#{{ report.pk }}</span>
+              </li>
+              <li class="d-flex justify-content-between mb-2">
+                <span class="text-secondary">Updated</span>
+                <span class="fw-semibold">{{ report.updated_at|date:"d M Y H:i" }}</span>
+              </li>
+              {% if report.verified_at %}
+                <li class="d-flex justify-content-between mb-2">
+                  <span class="text-secondary">Verified at</span>
+                  <span class="fw-semibold">{{ report.verified_at|date:"d M Y H:i" }}</span>
+                </li>
+              {% endif %}
+              <li class="d-flex justify-content-between mb-2">
+                <span class="text-secondary">Status</span>
+                <span class="fw-semibold">{{ report.status|capfirst }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {% if request.user.is_staff %}
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+              <h2 class="h5 fw-bold mb-3">Admin actions</h2>
+              <p class="text-secondary small">Only staff users can verify or reject a report.</p>
+              <a href="{% url 'reports:verify_report' report.pk %}" class="btn btn-ep-primary w-100 mb-2">
+                <i class="bi bi-check2 me-2"></i>Verify report
+              </a>
+              <a href="{% url 'reports:verify_report' report.pk %}?action=reject" class="btn btn-outline-danger w-100">
+                <i class="bi bi-x me-2"></i>Reject report
+              </a>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <a href="{% url 'reports:index' %}" class="btn btn-ep-outline">← Back to reports</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

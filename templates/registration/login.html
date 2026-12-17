@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Login – EcoPoints{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4 p-lg-5">
+            <div class="text-center mb-4">
+              <span class="hero-icon mb-3"><i class="bi bi-box-arrow-in-right"></i></span>
+              <h1 class="h3 fw-bold">Welcome back</h1>
+              <p class="text-secondary mb-0">Log in to continue your EcoPoints journey.</p>
+            </div>
+
+            {% if form.errors %}
+              <div class="alert alert-danger" role="alert">
+                Your username and password did not match. Please try again.
+              </div>
+            {% endif %}
+
+            {% if next and user.is_authenticated %}
+              <div class="alert alert-info" role="alert">
+                Your account does not have access to this page.
+              </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'login' %}" novalidate>
+              {% csrf_token %}
+              <div class="mb-3">
+                <label class="form-label" for="id_username">Username</label>
+                <input class="form-control" id="id_username" name="username" type="text" autocomplete="username" required autofocus>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="id_password">Password</label>
+                <input class="form-control" id="id_password" name="password" type="password" autocomplete="current-password" required>
+              </div>
+              <input type="hidden" name="next" value="{{ next }}">
+              <button class="btn btn-ep-primary w-100 py-2" type="submit">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Log in
+              </button>
+            </form>
+
+            <div class="text-center mt-3">
+              <p class="text-secondary mb-0">
+                No account yet?
+                <a class="text-success text-decoration-none fw-semibold" href="{% url 'accounts:signup' %}">Create one</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

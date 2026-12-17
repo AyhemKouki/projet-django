@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}EcoPoints – Verify report {{ report.pk }}{% endblock %}
+
+{% block content %}
+<section class="py-4">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10">
+        <div class="card border-0 shadow-lg">
+          <div class="card-body p-4 p-lg-5">
+            <h1 class="h3 fw-bold mb-3">Verify or reject report #{{ report.pk }}</h1>
+
+            <div class="alert alert-info d-flex gap-3">
+              <i class="bi bi-info-circle-fill fs-5"></i>
+              <div>
+                <strong>{{ report.title }}</strong>
+                <br>
+                {{ report.description|truncatechars:300 }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <small class="text-secondary d-block">Reporter</small>
+              {{ report.reporter.get_full_name|default:report.reporter.username }}
+            </div>
+            <div class="mb-3">
+              <small class="text-secondary d-block">Location</small>
+              {{ report.latitude|stringformat:"f" }}, {{ report.longitude|stringformat:"f" }}
+              {% if report.address %}<br>{{ report.address }}{% endif %}
+            </div>
+            <div class="mb-3">
+              <small class="text-secondary d-block">Category</small>
+              {{ report.category.name }}
+            </div>
+
+            <form method="post" class="mt-4">
+              {% csrf_token %}
+              <div class="d-flex gap-3">
+                <button class="btn btn-ep-primary flex-grow" type="submit" name="action" value="verify">
+                  <i class="bi bi-check2 me-2"></i>Verify report
+                </button>
+                <button class="btn btn-outline-danger flex-grow" type="submit" name="action" value="reject">
+                  <i class="bi bi-x me-2"></i>Reject report
+                </button>
+              </div>
+            </form>
+
+            <p class="text-secondary small mt-3 mb-0">
+              Verification should be based on the incident photo and description.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

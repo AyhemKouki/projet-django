@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}EcoPoints – Dashboard{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h1 class="h2 fw-bold mb-4">My Dashboard</h1>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card bg-ep-soft border-0 shadow-sm p-4 text-center">
+          <h5 class="text-secondary">EcoPoints</h5>
+          <h2 class="display-5 fw-bold text-ep-primary">0</h2>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card bg-ep-soft border-0 shadow-sm p-4 text-center">
+          <h5 class="text-secondary">My Reports</h5>
+          <h2 class="display-5 fw-bold text-ep-primary">{{ user.reports.count }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Create an account – EcoPoints{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4 p-lg-5">
+            <div class="text-center mb-4">
+              <span class="hero-icon mb-3"><i class="bi bi-person-plus"></i></span>
+              <h1 class="h3 fw-bold">Join EcoPoints</h1>
+              <p class="text-secondary mb-0">Create an account to report pollution and earn points.</p>
+            </div>
+
+            <form method="post" novalidate>
+              {% csrf_token %}
+
+              {% if form.non_field_errors %}
+                <div class="alert alert-danger" role="alert">
+                  {{ form.non_field_errors }}
+                </div>
+              {% endif %}
+
+              {% for field in form %}
+                <div class="mb-3">
+                  <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  {{ field }}
+                  {% if field.help_text %}
+                    <div class="form-text text-muted small">{{ field.help_text|safe }}</div>
+                  {% endif %}
+                  {% for error in field.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                  {% endfor %}
+                </div>
+              {% endfor %}
+
+              <button class="btn btn-ep-primary w-100 py-2 mt-3" type="submit">
+                <i class="bi bi-check-circle me-2"></i>Register account
+              </button>
+            </form>
+
+            <div class="text-center mt-3">
+              <p class="text-secondary mb-0">
+                Already have an account?
+                <a class="text-success text-decoration-none fw-semibold" href="{% url 'login' %}">Log in</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
