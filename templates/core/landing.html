@@ -3,35 +3,80 @@
 {% block title %}EcoPoints – Home{% endblock %}
 
 {% block content %}
-<section class="hero-ep bg-ep-soft py-5">
-  <div class="container text-center">
-    <h1 class="display-4 fw-bold mb-3">Make Tunisia Greener Together</h1>
-    <p class="lead mb-4">Report pollution, earn EcoPoints, and compete for rewards.</p>
-    <div class="d-flex gap-2 justify-content-center">
-      <a class="btn btn-ep-primary btn-lg" href="{% url 'reports:submit_report' %}">Submit a Report</a>
-      <a class="btn btn-ep-outline btn-lg" href="{% url 'reports:index' %}">View Reports</a>
+<section class="hero-ep bg-ep-softest py-5">
+  <div class="container text-center position-relative">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <span class="badge bg-ep-soft text-ep-primary fw-semibold px-3 py-2 rounded-pill mb-4 d-inline-block">
+          <i class="bi bi-leaf me-1"></i> Open for reports
+        </span>
+        <h1 class="display-4 fw-bold mb-4">Make Tunisia Greener,<br>Together.</h1>
+        <p class="lead text-secondary mb-5">
+          Spot pollution, upload a photo with your location, and earn EcoPoints
+          every time your report is verified.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a class="btn btn-ep-primary btn-lg px-5" href="{% url 'reports:submit_report' %}">
+            <i class="bi bi-file-earmark-plus me-2"></i> Submit a Report
+          </a>
+          <a class="btn btn-outline-secondary btn-lg px-5" href="{% url 'reports:index' %}">
+            <i class="bi bi-list-ul me-2"></i> View Reports
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="py-5">
+<section class="section-sm">
   <div class="container">
-    <h2 class="text-center fw-bold mb-5">How it Works</h2>
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-7 text-center">
+        <h2 class="h2 fw-bold mb-3">How it works</h2>
+        <p class="section-subtitle">
+          Report pollution in three simple steps. Every verified report helps your community
+          and puts points in your pocket.
+        </p>
+      </div>
+    </div>
     <div class="row g-4 text-center">
       <div class="col-md-4">
-        <i class="bi bi-camera-fill fs-1 text-ep-primary"></i>
-        <h3>1. Report</h3>
-        <p>Spot pollution and upload a photo with your location.</p>
+        <div class="stat-card h-100">
+          <div class="hero-icon mb-3"><i class="bi bi-camera-fill"></i></div>
+          <h5 class="fw-bold">1. Report</h5>
+          <p class="text-secondary small">Spot pollution and upload a photo with your location.</p>
+        </div>
       </div>
       <div class="col-md-4">
-        <i class="bi bi-check2-circle fs-1 text-ep-primary"></i>
-        <h3>2. Verify</h3>
-        <p>Our team reviews and marks it for cleanup.</p>
+        <div class="stat-card h-100">
+          <div class="hero-icon mb-3"><i class="bi bi-check2-circle"></i></div>
+          <h5 class="fw-bold">2. Verify</h5>
+          <p class="text-secondary small">Our team reviews and marks it for cleanup.</p>
+        </div>
       </div>
       <div class="col-md-4">
-        <i class="bi bi-gift-fill fs-1 text-ep-primary"></i>
-        <h3>3. Earn</h3>
-        <p>Collect points and redeem them for rewards!</p>
+        <div class="stat-card h-100">
+          <div class="hero-icon mb-3"><i class="bi bi-gift-fill"></i></div>
+          <h5 class="fw-bold">3. Earn</h5>
+          <p class="text-secondary small">Collect points and redeem them for rewards!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--ep-brand-softest);">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-lg-8">
+        <h2 class="h2 fw-bold mb-3">Join the movement</h2>
+        <p class="text-secondary mb-4">
+          Hundreds of reports already tracked across Tunisian municipalities. Your report
+          could be the next one to trigger a cleanup.
+        </p>
+        <a class="btn btn-ep-primary px-5 py-2" href="{% url 'reports:submit_report' %}">
+          <i class="bi bi-geo-alt me-2"></i> Report pollution near you
+        </a>
       </div>
     </div>
   </div>

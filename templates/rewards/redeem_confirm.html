@@ -1,24 +1,34 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}EcoPoints – Confirm Redemption{% endblock %}
 
 {% block content %}
-<section class="py-5">
+<section class="section-sm">
   <div class="container">
     <div class="row justify-content-center">
-      <div class="col-md-6">
-        <div class="card shadow-sm">
-          <div class="card-body">
+      <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4 p-lg-5">
             <h2 class="h4 fw-bold mb-3">Redeem: {{ reward.name }}</h2>
-            <p>{{ reward.description }}</p>
-            <p><strong>Cost:</strong> {{ reward.points_cost }} EcoPoints</p>
-            <p><strong>Your Balance:</strong> {{ profile.total_points }} EcoPoints</p>
+            <p class="text-secondary">{{ reward.description }}</p>
+            <hr class="my-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <div class="text-secondary small fw-semibold">Cost</div>
+                <span class="fw-bold text-ep-brand-dark">{{ reward.points_cost }} EcoPoints</span>
+              </div>
+              <div class="text-end">
+                <div class="text-secondary small fw-semibold">Your balance</div>
+                <span class="fw-bold">{{ profile.total_points }} EcoPoints</span>
+              </div>
+            </div>
 
             <form method="post" class="mt-4">
               {% csrf_token %}
               <div class="d-flex gap-2">
-                <button type="submit" class="btn btn-ep-primary">Confirm Redemption</button>
-                <a href="{% url 'rewards:list' %}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-ep-primary flex-grow px-5">Confirm Redemption</button>
+                <a href="{% url 'rewards:list' %}" class="btn btn-ep-outline flex-grow px-5">Cancel</a>
               </div>
             </form>
           </div>

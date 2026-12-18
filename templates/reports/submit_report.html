@@ -4,18 +4,21 @@
 {% block title %}EcoPoints – Submit a pollution report{% endblock %}
 
 {% block content %}
-<section class="py-5">
+<section class="section-sm">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-8 col-md-10">
         <div class="card border-0 shadow-lg">
           <div class="card-body p-4 p-lg-5">
-            <h1 class="h3 fw-bold mb-3">
-              <i class="bi bi-file-text me-2 text-ep-primary"></i>Submit a pollution report
-            </h1>
-            <p class="text-secondary mb-4">
-              Help keep Tunisia clean. Fill in the form below and upload a photo of the pollution incident.
-            </p>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="hero-icon" style="width: 3rem; height: 3rem; font-size: 1.5rem;">
+                <i class="bi bi-file-text"></i>
+              </span>
+              <div>
+                <h1 class="h4 fw-bold mb-0">Submit a pollution report</h1>
+                <p class="text-secondary small mb-0">Help keep Tunisia clean.</p>
+              </div>
+            </div>
 
             <form method="post" enctype="multipart/form-data" novalidate>
               {% csrf_token %}
@@ -23,83 +26,73 @@
                 <div class="alert alert-danger mb-3" role="alert">{{ form.non_field_errors }}</div>
               {% endif %}
 
-              <div class="row g-3">
+              <div class="row g-4">
                 <div class="col-md-6">
                   <label class="form-label"><i class="bi bi-file-text me-2"></i>Report title</label>
                   {{ form.title }}
                   {% if form.title.errors %}
-                    <div class="text-danger small">{{ form.title.errors }}</div>
+                    <div class="invalid-feedback d-block">{{ form.title.errors }}</div>
                   {% endif %}
                 </div>
-                <div class="col-md-6">
-                  <label class="form-label"><i class="bi bi-geo-alt me-2"></i>Location</label>
-                  <div class="row g-2">
-                    <div class="col-6">
-                      <label class="form-label small" for="{{ form.latitude.id_for_label }}">Latitude</label>
-                      {{ form.latitude }}
-                      {% if form.latitude.errors %}
-                        <div class="text-danger small">{{ form.latitude.errors }}</div>
-                      {% endif %}
-                    </div>
-                    <div class="col-6">
-                      <label class="form-label small" for="{{ form.longitude.id_for_label }}">Longitude</label>
-                      {{ form.longitude }}
-                      {% if form.longitude.errors %}
-                        <div class="text-danger small">{{ form.longitude.errors }}</div>
-                      {% endif %}
-                    </div>
-                  </div>
-                  <small class="text-secondary">
-                    Decimal degrees. Example: 36.8065, 10.1815 (Tunisia centre).
-                  </small>
-                </div>
-              </div>
 
-              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label"><i class="bi bi-geo-alt me-2"></i>Location name</label>
+                  {{ form.address }}
+                  {% if form.address.errors %}
+                    <div class="invalid-feedback d-block">{{ form.address.errors }}</div>
+                  {% endif %}
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label"><i class="bi bi-latitude me-2"></i>Latitude</label>
+                  {{ form.latitude }}
+                  {% if form.latitude.errors %}
+                    <div class="invalid-feedback d-block">{{ form.latitude.errors }}</div>
+                  {% endif %}
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label"><i class="bi bi-longitude me-2"></i>Longitude</label>
+                  {{ form.longitude }}
+                  {% if form.longitude.errors %}
+                    <div class="invalid-feedback d-block">{{ form.longitude.errors }}</div>
+                  {% endif %}
+                </div>
+
                 <div class="col-12">
                   <label class="form-label"><i class="bi bi-journal-text me-2"></i>Description</label>
                   {{ form.description }}
                   {% if form.description.errors %}
-                    <div class="text-danger small">{{ form.description.errors }}</div>
+                    <div class="invalid-feedback d-block">{{ form.description.errors }}</div>
                   {% endif %}
+                  <small class="form-text text-secondary">Describe what you see and where.</small>
                 </div>
-              </div>
 
-              <div class="row g-3">
                 <div class="col-md-6">
                   <label class="form-label"><i class="bi bi-tags me-2"></i>Pollution type</label>
                   {{ form.category }}
                   {% if form.category.errors %}
-                    <div class="text-danger small">{{ form.category.errors }}</div>
+                    <div class="invalid-feedback d-block">{{ form.category.errors }}</div>
                   {% endif %}
                 </div>
-                <div class="col-md-6">
-                  <label class="form-label"><i class="bi bi-kanban me-2"></i>Location name</label>
-                  {{ form.address }}
-                  {% if form.address.errors %}
-                    <div class="text-danger small">{{ form.address.errors }}</div>
-                  {% endif %}
-                </div>
-              </div>
 
-              <div class="row g-3">
                 <div class="col-12">
                   <label class="form-label"><i class="bi bi-camera me-2"></i>Photo of the incident</label>
                   {{ form.photograph }}
                   {% if form.photograph.errors %}
-                    <div class="text-danger small">{{ form.photograph.errors }}</div>
+                    <div class="invalid-feedback d-block">{{ form.photograph.errors }}</div>
                   {% endif %}
-                  <small class="text-secondary">
-                    JPG / PNG, max 5 MB. A photo helps administrators verify the report.
+                  <small class="form-text text-secondary">
+                    JPG / PNG, max 5 MB. A photo helps administrators verify the report.
                   </small>
                 </div>
               </div>
 
-              <div class="d-flex gap-3 mt-4">
-                <button class="btn btn-ep-primary flex-grow" type="submit">
-                  <i class="bi bi-send me-2"></i>Submit report
+              <div class="d-flex gap-3 mt-5 pt-4 border-top">
+                <button class="btn btn-ep-primary flex-grow px-5" type="submit">
+                  <i class="bi bi-send me-2"></i> Submit report
                 </button>
-                <a class="btn btn-ep-outline flex-grow" href="{% url 'reports:index' %}">Cancel</a>
+                <a class="btn btn-ep-outline flex-grow px-5" href="{% url 'reports:index' %}">Cancel</a>
               </div>
             </form>
           </div>
@@ -108,4 +101,16 @@
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Mark invalid fields with Bootstrap's is-invalid class
+  document.querySelectorAll('.invalid-feedback').forEach(function (el) {
+    var field = el.previousElementSibling;
+    if (field && (field.classList.contains('form-control') || field.classList.contains('form-select'))) {
+      field.classList.add('is-invalid');
+    }
+  });
+</script>
 {% endblock %}

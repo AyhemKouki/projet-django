@@ -3,23 +3,36 @@
 {% block title %}EcoPoints – Municipalities{% endblock %}
 
 {% block content %}
-<section class="py-5">
+<section class="section-sm">
   <div class="container">
-    <h1 class="h2 fw-bold mb-4">Municipalities</h1>
-    <p class="text-secondary">List of local municipalities managing cleanups.</p>
-    <div class="row mt-3">
+    <h1 class="h2 fw-bold mb-1">Municipalities</h1>
+    <p class="text-secondary mb-4">List of local municipalities managing cleanups.</p>
+
+    <div class="row g-4">
       {% for municipality in municipalities %}
-      <div class="col-md-4 mb-3">
-        <div class="card h-100">
-          <div class="card-body">
-            <h5 class="card-title"><a href="{% url 'municipalities:detail' municipality.slug %}">{{ municipality.name }}</a></h5>
-            <p class="card-text">{{ municipality.description|truncatewords:30 }}</p>
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title fw-bold mb-2"><a href="{% url 'municipalities:detail' municipality.slug %}" class="text-reset">{{ municipality.name }}</a></h5>
+            <p class="card-text text-secondary small flex-grow-1">{{ municipality.description|truncatewords:30 }}</p>
+            <ul class="list-unstyled small text-secondary mt-3">
+              {% if municipality.region %}<li><i class="bi bi-geo-alt me-1"></i> {{ municipality.region }}</li>{% endif %}
+              {% if municipality.email %}<li><i class="bi bi-envelope me-1"></i> {{ municipality.email }}</li>{% endif %}
+            </ul>
+          </div>
+          <div class="card-footer bg-transparent border-0 d-grid">
+            <a href="{% url 'municipalities:detail' municipality.slug %}" class="btn btn-ep-outline">View details</a>
           </div>
         </div>
       </div>
       {% empty %}
       <div class="col-12">
-        <p>No municipalities yet.</p>
+        <div class="empty-state">
+          <span class="badge bg-ep-soft text-ep-primary fs-6 mb-3 d-inline-block">
+            <i class="bi bi-building me-1"></i> None yet
+          </span>
+          <h3 class="h5 fw-bold mb-2">No municipalities yet.</h3>
+        </div>
       </div>
       {% endfor %}
     </div>

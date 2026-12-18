@@ -3,49 +3,75 @@
 {% block title %}EcoPoints – {{ activity.title }}{% endblock %}
 
 {% block content %}
-<section class="py-5">
+<section class="section-sm">
   <div class="container">
-    <h1 class="h2 fw-bold mb-4">{{ activity.title }}</h1>
-    <div class="row mb-3">
-      <div class="col-md-4">
-        <p class="text-muted small"><strong>Type:</strong> {{ activity.get_activity_type_display }}</p>
-        <p class="text-muted small"><strong>Points reward:</strong> {{ activity.points_reward }} EcoPoints</p>
-        {% if activity.is_full %}
-          <span class="badge bg-danger">Full</span>
-        {% else %}
-          <span class="badge bg-success">Open</span>
-        {% endif %}
-        {% if activity.is_future %}
-          <span class="badge bg-info">Future</span>
-        {% else %}
-          <span class="badge bg-secondary">Ongoing</span>
-        {% endif %}
-      </div>
-      <div class="col-md-8">
-        <p class="text-muted small">{{ activity.description }}</p>
+    <a class="btn btn-ep-ghost btn-sm mb-4" href="{% url 'activities:list' %}">
+      <i class="bi bi-arrow-left me-1"></i> Back to activities
+    </a>
+
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h1 class="h4 fw-bold mb-0">{{ activity.title }}</h1>
+          <span class="badge {% if activity.is_full %}bg-danger{% elif activity.is_future %}bg-info{% else %}bg-success{% endif %}">
+            {% if activity.is_full %}Full{% elif activity.is_future %}Upcoming{% else %}Open{% endif %}
+          </span>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-md-4">
+            <div class="mb-3">
+              <div class="text-secondary small fw-semibold">Type</div>
+              <span class="fw-semibold">{{ activity.get_activity_type_display }}</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="mb-3">
+              <div class="text-secondary small fw-semibold">Points reward</div>
+              <span class="fw-semibold text-ep-brand-dark">{{ activity.points_reward }} EcoPoints</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="mb-3">
+              <div class="text-secondary small fw-semibold">Capacity</div>
+              <span class="fw-semibold">{{ activity.capacity|default:"Unlimited" }}</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-secondary">{{ activity.description }}</p>
+
         {% if activity.location %}
-          <p class="text-muted small"><strong>Location:</strong> {{ activity.location }}</p>
+          <div class="mb-3">
+            <div class="text-secondary small fw-semibold">Location</div>
+            <span class="fw-semibold">{{ activity.location }}</span>
+          </div>
         {% endif %}
         {% if activity.address %}
-          <p class="text-muted small"><strong>Address:</strong> {{ activity.address }}</p>
+          <div class="mb-3">
+            <div class="text-secondary small fw-semibold">Address</div>
+            <span class="fw-semibold">{{ activity.address }}</span>
+          </div>
         {% endif %}
         {% if activity.municipality %}
-          <p class="text-muted small"><strong>Municipality:</strong> {{ activity.municipality.name }}</p>
+          <div class="mb-3">
+            <div class="text-secondary small fw-semibold">Municipality</div>
+            <span class="fw-semibold">{{ activity.municipality.name }}</span>
+          </div>
         {% endif %}
-      </div>
-    </div>
 
-    <hr class="my-4">
+        <hr class="my-4">
 
-    <div class="row">
-      <div class="col-12">
-        <h5>Activity details</h5>
-        <p><strong>Starts at:</strong> {{ activity.start_datetime|date:"M d, Y H:i" }}</p>
-        {% if activity.end_datetime %}
-          <p><strong>Ends at:</strong> {{ activity.end_datetime|date:"M d, Y H:i" }}</p>
-        {% endif %}
-        <p><strong>Capacity:</strong> {% if activity.capacity %}{{ activity.capacity }}{% else %}Unlimited{% endif %}</p>
-        <p><strong>Registrations:</strong> {{ activity.registrations.count }}{% if activity.capacity %}/{{ activity.capacity }}{% endif %}</p>
+        <div class="row">
+          <div class="col-12">
+            <h5 class="fw-bold mb-3">Activity details</h5>
+            <ul class="list-unstyled small text-secondary">
+              <li class="mb-2"><strong>Starts at:</strong> {{ activity.start_datetime|date:"M d, Y H:i" }}</li>
+              {% if activity.end_datetime %}<li class="mb-2"><strong>Ends at:</strong> {{ activity.end_datetime|date:"M d, Y H:i" }}</li>{% endif %}
+              <li class="mb-2"><strong>Registrations:</strong> {{ activity.registrations.count }}{% if activity.capacity %}/{{ activity.capacity }}{% endif %}</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>

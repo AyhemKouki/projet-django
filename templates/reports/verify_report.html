@@ -4,50 +4,84 @@
 {% block title %}EcoPoints – Verify report {{ report.pk }}{% endblock %}
 
 {% block content %}
-<section class="py-4">
+<section class="section-sm">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-8 col-md-10">
         <div class="card border-0 shadow-lg">
           <div class="card-body p-4 p-lg-5">
-            <h1 class="h3 fw-bold mb-3">Verify or reject report #{{ report.pk }}</h1>
-
-            <div class="alert alert-info d-flex gap-3">
-              <i class="bi bi-info-circle-fill fs-5"></i>
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <span class="hero-icon" style="width: 2.75rem; height: 2.75rem; font-size: 1.35rem;">
+                <i class="bi bi-check2-circle"></i>
+              </span>
               <div>
-                <strong>{{ report.title }}</strong>
-                <br>
-                {{ report.description|truncatechars:300 }}
+                <h1 class="h4 fw-bold mb-0">Verify report #{{ report.pk }}</h1>
+                <p class="text-secondary small mb-0">Review the incident details below.</p>
               </div>
             </div>
 
-            <div class="mb-3">
-              <small class="text-secondary d-block">Reporter</small>
-              {{ report.reporter.get_full_name|default:report.reporter.username }}
+            <div class="alert alert-info d-flex gap-3 mb-4 p-3">
+              <i class="bi bi-info-circle-fill fs-5 text-ep-primary"></i>
+              <div>
+                <strong class="d-block">{{ report.title }}</strong>
+                <span class="small">{{ report.description|truncatechars:300 }}</span>
+              </div>
             </div>
-            <div class="mb-3">
-              <small class="text-secondary d-block">Location</small>
-              {{ report.latitude|stringformat:"f" }}, {{ report.longitude|stringformat:"f" }}
-              {% if report.address %}<br>{{ report.address }}{% endif %}
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="text-secondary small fw-semibold">Reporter</div>
+                  <span class="fw-semibold">{{ report.reporter.get_full_name|default:report.reporter.username }}</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="text-secondary small fw-semibold">Location</div>
+                  <span>{{ report.latitude|stringformat:"f" }}, {{ report.longitude|stringformat:"f" }}</span>
+                  {% if report.address %}<br>{{ report.address }}{% endif %}
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="text-secondary small fw-semibold">Category</div>
+                  <span class="badge bg-ep-soft text-success-emphasis">{{ report.category.name }}</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="text-secondary small fw-semibold">Status</div>
+                  <span class="badge {{ report.status_badge_class }} text-{{ report.status_text_color|lower }}"
+                        style="background-color: {{ report.status_bg_color }};">
+                    {{ report.status|capfirst }}
+                  </span>
+                </div>
+              </div>
             </div>
-            <div class="mb-3">
-              <small class="text-secondary d-block">Category</small>
-              {{ report.category.name }}
-            </div>
+
+            {% if report.photograph %}
+              <div class="card border-0 mb-4">
+                <div class="card-body p-4">
+                  <div class="text-secondary small fw-semibold mb-2">Incident photograph</div>
+                  <img src="{{ report.photograph.url }}" alt="{{ report.title }}"
+                       class="img-fluid rounded-lg shadow-sm" style="max-height: 400px; object-fit: cover; width: 100%;">
+                </div>
+              </div>
+            {% endif %}
 
             <form method="post" class="mt-4">
               {% csrf_token %}
               <div class="d-flex gap-3">
-                <button class="btn btn-ep-primary flex-grow" type="submit" name="action" value="verify">
-                  <i class="bi bi-check2 me-2"></i>Verify report
+                <button class="btn btn-ep-primary flex-grow px-5" type="submit" name="action" value="verify">
+                  <i class="bi bi-check2 me-2"></i> Verify report
                 </button>
-                <button class="btn btn-outline-danger flex-grow" type="submit" name="action" value="reject">
-                  <i class="bi bi-x me-2"></i>Reject report
+                <button class="btn btn-outline-danger flex-grow px-5" type="submit" name="action" value="reject">
+                  <i class="bi bi-x me-2"></i> Reject report
                 </button>
               </div>
             </form>
 
-            <p class="text-secondary small mt-3 mb-0">
+            <p class="text-secondary small mt-4 mb-0">
               Verification should be based on the incident photo and description.
             </p>
           </div>

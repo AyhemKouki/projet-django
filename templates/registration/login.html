@@ -1,17 +1,18 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Login – EcoPoints{% endblock %}
 
 {% block content %}
-<section class="py-5">
+<section class="section-sm">
   <div class="container">
     <div class="row justify-content-center">
-      <div class="col-lg-5">
+      <div class="col-lg-5 col-md-7">
         <div class="card border-0 shadow-sm">
           <div class="card-body p-4 p-lg-5">
             <div class="text-center mb-4">
               <span class="hero-icon mb-3"><i class="bi bi-box-arrow-in-right"></i></span>
-              <h1 class="h3 fw-bold">Welcome back</h1>
+              <h1 class="h4 fw-bold">Welcome back</h1>
               <p class="text-secondary mb-0">Log in to continue your EcoPoints journey.</p>
             </div>
 
@@ -30,11 +31,11 @@
             <form method="post" action="{% url 'login' %}" novalidate>
               {% csrf_token %}
               <div class="mb-3">
-                <label class="form-label" for="id_username">Username</label>
+                <label class="form-label" for="id_username"><i class="bi bi-person me-2"></i>Username</label>
                 <input class="form-control" id="id_username" name="username" type="text" autocomplete="username" required autofocus>
               </div>
-              <div class="mb-3">
-                <label class="form-label" for="id_password">Password</label>
+              <div class="mb-4">
+                <label class="form-label" for="id_password"><i class="bi bi-lock me-2"></i>Password</label>
                 <input class="form-control" id="id_password" name="password" type="password" autocomplete="current-password" required>
               </div>
               <input type="hidden" name="next" value="{{ next }}">
@@ -43,10 +44,10 @@
               </button>
             </form>
 
-            <div class="text-center mt-3">
+            <div class="text-center mt-4">
               <p class="text-secondary mb-0">
                 No account yet?
-                <a class="text-success text-decoration-none fw-semibold" href="{% url 'accounts:signup' %}">Create one</a>
+                <a class="text-ep-primary text-decoration-none fw-semibold" href="{% url 'accounts:signup' %}">Create one</a>
               </p>
             </div>
           </div>

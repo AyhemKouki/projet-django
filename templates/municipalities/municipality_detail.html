@@ -3,35 +3,50 @@
 {% block title %}EcoPoints – {{ municipality.name }}{% endblock %}
 
 {% block content %}
-<section class="py-5">
+<section class="section-sm">
   <div class="container">
-    <h1 class="h2 fw-bold mb-4">{{ municipality.name }}</h1>
-    <p class="text-secondary">{{ municipality.description|default:"Local Tunisian municipality managing cleanups." }}</p>
+    <a class="btn btn-ep-ghost btn-sm mb-4" href="{% url 'municipalities:list' %}">
+      <i class="bi bi-arrow-left me-1"></i> Back to municipalities
+    </a>
 
-    <div class="row mt-4">
-      <div class="col-md-4">
-        <h5>Contact</h5>
-        <ul class="list-unstyled">
-          <li><strong>Region:</strong> {{ municipality.region|default:"N/A" }}</li>
-          <li><strong>Email:</strong> {{ municipality.email|default:"N/A" }}</li>
-          <li><strong>Phone:</strong> {{ municipality.phone|default:"N/A" }}</li>
-        </ul>
-      </div>
-      <div class="col-md-8">
-        <h5>Cleaning Tasks</h5>
-        <p>Tasks associated with this municipality:</p>
-        <ul class="list-unstyled">
-          {% for task in municipality.clearing_tasks|default:municipality.cleaning_tasks.all %}
-            <li>
-              <strong>{{ task.title }}</strong> - {{ task.get_status_display }}
-              {% if task.is_completed %}
-                (completed {{ task.completed_date }})
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body p-4">
+        <h1 class="h3 fw-bold mb-3">{{ municipality.name }}</h1>
+        <p class="text-secondary">{{ municipality.description|default:"Local Tunisian municipality managing cleanups." }}</p>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <h5 class="fw-semibold mb-3">Contact</h5>
+            <ul class="list-unstyled small">
+              {% if municipality.region %}<li class="mb-1"><strong>Region:</strong> {{ municipality.region }}</li>{% endif %}
+              {% if municipality.email %}<li class="mb-1"><strong>Email:</strong> {{ municipality.email }}</li>{% endif %}
+              {% if municipality.phone %}<li class="mb-1"><strong>Phone:</strong> {{ municipality.phone }}</li>{% endif %}
+              {% if not municipality.region and not municipality.email and not municipality.phone %}
+                <li class="text-secondary">Contact details not available.</li>
               {% endif %}
-            </li>
-          {% empty %}
-            <li>No cleaning tasks yet.</li>
-          {% endfor %}
-        </ul>
+            </ul>
+          </div>
+          <div class="col-md-8">
+            <h5 class="fw-semibold mb-3">Cleaning Tasks</h5>
+            <ul class="list-unstyled small">
+              {% for task in municipality.clearing_tasks|default:municipality.cleaning_tasks.all %}
+                <li class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <strong>{{ task.title }}</strong> –
+                    <span class="badge bg-ep-soft text-ep-brand-dark fw-semibold">
+                      {{ task.get_status_display }}
+                    </span>
+                  </div>
+                  {% if task.is_completed %}
+                    <span class="text-success small">Completed {{ task.completed_date }}</span>
+                  {% endif %}
+                </li>
+              {% empty %}
+                <li class="text-secondary">No cleaning tasks yet.</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>

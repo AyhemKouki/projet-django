@@ -1,16 +1,26 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}EcoPoints – Report list{% endblock %}
+{% block title %}EcoPoints – Pollution reports{% endblock %}
 
 {% block content %}
-<section class="py-4">
+<section class="section-sm">
   <div class="container">
-    <h2 class="section-title mb-4">Pollution reports</h2>
+    <div class="row g-4 align-items-end mb-4">
+      <div class="col-lg-8">
+        <h2 class="h2 fw-bold mb-1">Pollution reports</h2>
+        <p class="text-secondary mb-0">Verified and pending reports across Tunisian municipalities.</p>
+      </div>
+      <div class="col-lg-4 text-end d-flex flex-column flex-lg-row gap-3 justify-content-lg-end align-items-lg-end">
+        <a class="btn btn-ep-primary px-4" href="{% url 'reports:submit_report' %}">
+          <i class="bi bi-file-earmark-plus me-2"></i> Submit a report
+        </a>
+      </div>
+    </div>
 
     <form class="row g-3 mb-4" method="get" action="{% url 'reports:index' %}">
       <div class="col-md-4">
-        <label class="form-label fw-semibold">Filter by status</label>
+        <label class="form-label">Filter by status</label>
         <select class="form-select" name="status" onchange="this.form.submit()">
           <option value="">All statuses</option>
           {% for code, label in statuses %}
@@ -21,7 +31,7 @@
         </select>
       </div>
       <div class="col-md-4">
-        <label class="form-label fw-semibold">Filter by category</label>
+        <label class="form-label">Filter by category</label>
         <select class="form-select" name="category" onchange="this.form.submit()">
           <option value="">All categories</option>
           {% for cat in categories %}
@@ -31,86 +41,70 @@
           {% endfor %}
         </select>
       </div>
-      <div class="col-md-4 text-end d-flex align-items-end">
-        <a class="btn btn-ep-primary" href="{% url 'reports:submit_report' %}">Submit a report</a>
-      </div>
     </form>
 
     {% if not reports %}
-      <div class="alert alert-info" role="alert">
-        No reports match the selected filters. <a class="text-ep-primary fw-semibold" href="{% url 'reports:submit_report' %}">Submit your first report</a>.
+      <div class="empty-state">
+        <span class="badge bg-ep-soft text-ep-primary fs-6 mb-3 d-inline-block">
+          <i class="bi bi-search me-1"></i> No matches
+        </span>
+        <h3 class="h5 fw-bold mb-2">No reports match the selected filters.</h3>
+        <p class="text-secondary mb-4">Try adjusting your filters or submit the first report.</p>
+        <a class="btn btn-ep-primary" href="{% url 'reports:submit_report' %}">Submit your first report</a>
       </div>
     {% else %}
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Title</th>
-              <th>Category</th>
-              <th>Status</th>
-              <th>Location</th>
-              <th>Reporter</th>
-              <th>Submitted</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for report in reports %}
-              <tr class="report-card">
-                <td class="align-middle">{{ forloop.counter }}</td>
-                <td class="align-middle">
-                  <a class="text-primary fw-semibold" href="{{ report.get_absolute_url }}">{{ report.title }}</a>
-                </td>
-                <td class="align-middle">
-                  <span class="badge bg-ep-soft text-success">{{ report.category.name }}</span>
-                </td>
-                <td class="align-middle">
-                  <span class="badge {{ report.status_badge_class }} text-{{ report.status_text_color|lower }}"
-                        style="background-color: {{ report.status_bg_color }};">
-                    {{ report.status|capfirst }}
-                  </span>
-                </td>
-                <td class="align-middle">
-                  {{ report.address|default:"–" }}
-                </td>
-                <td class="align-middle">
-                  {{ report.reporter.get_full_name|default:report.reporter.username }}
-                </td>
-                <td class="align-middle">{{ report.created_at|date:"M d, Y" }}</td>
-                <td class="align-middle">
-                  {% if request.user.is_staff %}
-                    <a class="btn btn-link text-ep-primary btn-sm" href="{% url 'reports:verify_report' report.pk %}">Verify</a>
-                    <a class="btn btn-link text-danger btn-sm" href="{% url 'reports:verify_report' report.pk %}?action=reject">Reject</a>
-                  {% else %}
-                    <span class="text-secondary small">–</span>
-                  {% endif %}
-                </td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+      <div class="row g-4">
+        {% for report in reports %}
+        <div class="col-lg-4 col-xl-4">
+          <div class="card report-card h-100">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge {{ report.status_badge_class }} text-{{ report.status_text_color|lower }}"
+                      style="background-color: {{ report.status_bg_color }};">
+                  {{ report.status|capfirst }}
+                </span>
+                <a class="text-secondary small text-decoration-none" href="{{ report.get_absolute_url }}">
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+              <a class="text-decoration-none" href="{{ report.get_absolute_url }}">
+                <h5 class="fw-bold mb-2">{{ report.title }}</h5>
+                <p class="card-text text-secondary small mb-0">{{ report.description|truncatechars:140 }}</p>
+              </a>
+              <hr class="my-3" style="border: none; border-top: 1px solid var(--ep-border); opacity: 0.4;">
+              <div class="d-flex gap-2 text-small mb-3 mt-auto">
+                <span class="badge bg-ep-soft text-success-emphasis"><i class="bi bi-tag me-1"></i> {{ report.category.name }}</span>
+                <span class="badge bg-light text-secondary"><i class="bi bi-geo-alt me-1"></i> {{ report.address|default:"–" }}</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center text-secondary small">
+                <span>{{ report.reporter.get_full_name|default:report.reporter.username }}</span>
+                <span>{{ report.created_at|date:"M d, Y" }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
       </div>
-    {% endif %}
 
-    {% if page_obj.has_other_pages %}
-      <nav class="mt-4" aria-label="Page navigation">
-        <ul class="pagination justify-content-center mb-0">
-          {% if page_obj.has_previous %}
-            <li class="page-item">
-              <a class="page-link" href="?page={{ page_obj.previous_page_number }}&status={{ request.GET.status|default:'' }}&category={{ request.GET.category|default:'' }}">Previous</a>
+      {% if page_obj.has_other_pages %}
+        <nav class="mt-5" aria-label="Page navigation">
+          <ul class="pagination justify-content-center mb-0">
+            {% if page_obj.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}&status={{ request.GET.status|default:'' }}&category={{ request.GET.category|default:'' }}">Previous</a>
+              </li>
+            {% endif %}
+            <li class="page-item disabled">
+              <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
             </li>
-          {% endif %}
-          <li class="page-item disabled">
-            <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
-          </li>
-          {% if page_obj.has_next %}
-            <li class="page-item">
-              <a class="page-link" href="?page={{ page_obj.next_page_number }}&status={{ request.GET.status|default:'' }}&category={{ request.GET.category|default:'' }}">Next</a>
-            </li>
-          {% endif %}
-        </ul>
-      </nav>
+            {% if page_obj.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}&status={{ request.GET.status|default:'' }}&category={{ request.GET.category|default:'' }}">Next</a>
+              </li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
     {% endif %}
   </div>
 </section>
