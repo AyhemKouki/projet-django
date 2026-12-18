@@ -8,6 +8,7 @@ from django.http import Http404
 from .models import PollutionCategory, PollutionReport
 from .forms import PollutionReportForm
 from rewards.models import PointTransaction
+from municipalities.models import CleaningTask
 
 
 def category_list(request, slug=None):
@@ -104,6 +105,20 @@ def verify_report(request, pk):
                 description=f"Points for verified report: {report.title}",
                 report=report,
             )
+
+            # Auto-create a cleaning task for the associated municipality
+            municipality = report.municipality
+            if municipality:
+                CleaningTask.objects.get_or_create(
+                    municipality=municipality,
+                    title=f"Cleanup: {report.title}",
+                    defaults={
+                        "description": f"Cleanup task arising from report: {report.description[:200]}",
+                        "status": "assigned",
+                        "team_leader": "",
+                        "team_size": 0,
+                    }
+                )
 
             messages.success(
                 request,

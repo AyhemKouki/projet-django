@@ -86,6 +86,14 @@ class PollutionReport(models.Model):
     created_at = models.DateTimeField("Created at", auto_now_add=True)
     updated_at = models.DateTimeField("Updated at", auto_now=True)
     verified_at = models.DateTimeField("Verified at", null=True, blank=True)
+    municipality = models.ForeignKey(
+        "municipalities.Municipality",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="reports",
+        verbose_name="Municipality",
+    )
 
     class Meta:
         verbose_name = "Pollution report"

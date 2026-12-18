@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}EcoPoints – Confirm Redemption{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="h4 fw-bold mb-3">Redeem: {{ reward.name }}</h2>
+            <p>{{ reward.description }}</p>
+            <p><strong>Cost:</strong> {{ reward.points_cost }} EcoPoints</p>
+            <p><strong>Your Balance:</strong> {{ profile.total_points }} EcoPoints</p>
+
+            <form method="post" class="mt-4">
+              {% csrf_token %}
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-ep-primary">Confirm Redemption</button>
+                <a href="{% url 'rewards:list' %}" class="btn btn-outline-secondary">Cancel</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

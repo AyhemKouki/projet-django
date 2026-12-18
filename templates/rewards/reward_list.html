@@ -1,12 +1,44 @@
 {% extends "base.html" %}
 
-{% block title %}EcoPoints – Rewards{% endblock %}
+{% block title %}EcoPoints – Rewards Store{% endblock %}
 
 {% block content %}
 <section class="py-5">
   <div class="container">
-    <h1 class="h2 fw-bold mb-4">Rewards</h1>
-    <p class="text-secondary">Redeem your points for great perks.</p>
+    <h1 class="h2 fw-bold mb-4">EcoPoints Store</h1>
+    <p class="text-secondary">Redeem your earned points for green vouchers, items, and discounts.</p>
+
+    {% if request.user.is_authenticated %}
+      <div class="alert alert-success mb-4">
+        Your current balance: <strong>{{ request.user.profile.total_points }} EcoPoints</strong>
+      </div>
+    {% endif %}
+
+    <div class="row mt-3">
+      {% for reward in rewards %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ reward.name }}</h5>
+            <p class="card-text">{{ reward.description|truncatewords:20 }}</p>
+            <p class="text-success fw-bold">Cost: {{ reward.points_cost }} EcoPoints</p>
+            <p class="text-muted small">In stock: {{ reward.stock }}</p>
+          </div>
+          <div class="card-footer bg-transparent">
+            {% if request.user.is_authenticated %}
+              <a href="{% url 'rewards:redeem' reward.pk %}" class="btn btn-ep-primary w-100">Redeem</a>
+            {% else %}
+              <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-outline-secondary w-100">Log in to Redeem</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <p>No rewards available at the moment.</p>
+      </div>
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endblock %}
