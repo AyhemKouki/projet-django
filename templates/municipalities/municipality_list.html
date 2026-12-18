@@ -7,6 +7,22 @@
   <div class="container">
     <h1 class="h2 fw-bold mb-4">Municipalities</h1>
     <p class="text-secondary">List of local municipalities managing cleanups.</p>
+    <div class="row mt-3">
+      {% for municipality in municipalities %}
+      <div class="col-md-4 mb-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><a href="{% url 'municipalities:detail' municipality.slug %}">{{ municipality.name }}</a></h5>
+            <p class="card-text">{{ municipality.description|truncatewords:30 }}</p>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <p>No municipalities yet.</p>
+      </div>
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endblock %}

@@ -7,6 +7,7 @@ from django.http import Http404
 
 from .models import PollutionCategory, PollutionReport
 from .forms import PollutionReportForm
+from rewards.models import PointTransaction
 
 
 def category_list(request, slug=None):
@@ -94,6 +95,16 @@ def verify_report(request, pk):
             report.status = "verified"
             report.verified_at = timezone.now()
             report.save()
+
+            # Award points
+            PointTransaction.objects.create(
+                user=report.reporter,
+                amount=20,
+                transaction_type="report_verified",
+                description=f"Points for verified report: {report.title}",
+                report=report,
+            )
+
             messages.success(
                 request,
                 f"Report verified. +20 EcoPoints were awarded to {report.reporter.username}.",

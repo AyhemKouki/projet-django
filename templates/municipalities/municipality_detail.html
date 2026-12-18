@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}EcoPoints – {{ municipality.name }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h1 class="h2 fw-bold mb-4">{{ municipality.name }}</h1>
+    <p class="text-secondary">{{ municipality.description|default:"Local Tunisian municipality managing cleanups." }}</p>
+
+    <div class="row mt-4">
+      <div class="col-md-4">
+        <h5>Contact</h5>
+        <ul class="list-unstyled">
+          <li><strong>Region:</strong> {{ municipality.region|default:"N/A" }}</li>
+          <li><strong>Email:</strong> {{ municipality.email|default:"N/A" }}</li>
+          <li><strong>Phone:</strong> {{ municipality.phone|default:"N/A" }}</li>
+        </ul>
+      </div>
+      <div class="col-md-8">
+        <h5>Cleaning Tasks</h5>
+        <p>Tasks associated with this municipality:</p>
+        <ul class="list-unstyled">
+          {% for task in municipality.clearing_tasks|default:municipality.cleaning_tasks.all %}
+            <li>
+              <strong>{{ task.title }}</strong> - {{ task.get_status_display }}
+              {% if task.is_completed %}
+                (completed {{ task.completed_date }})
+              {% endif %}
+            </li>
+          {% empty %}
+            <li>No cleaning tasks yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
