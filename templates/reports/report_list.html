@@ -3,6 +3,12 @@
 
 {% block title %}EcoPoints – Pollution reports{% endblock %}
 
+{% block extra_head %}
+<style>
+  #reports-map { height: 420px; border-radius: 1rem; border: 1px solid var(--ep-border); }
+</style>
+{% endblock %}
+
 {% block content %}
 <section class="section-sm">
   <div class="container">
@@ -17,6 +23,12 @@
         </a>
       </div>
     </div>
+
+    {% if reports %}
+      <div class="map-frame mb-4">
+        <div id="reports-map"></div>
+      </div>
+    {% endif %}
 
     <form class="row g-3 mb-4" method="get" action="{% url 'reports:index' %}">
       <div class="col-md-4">
@@ -108,4 +120,34 @@
     {% endif %}
   </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var map = L.map('reports-map', { scrollWheelZoom: false }).setView([36.8065, 10.1815], 7);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    var markers = L.layerGroup().addTo(map);
+
+    {% for report in reports %}
+      {% if report.latitude and report.longitude %}
+        var marker = L.marker([{{ report.latitude }}, {{ report.longitude }}]).addTo(markers);
+        marker.bindPopup(
+          '<strong>{{ report.title|escapejs }}</strong><br>' +
+          '{{ report.description|truncatechars:120|escapejs }}<br>' +
+          '<a href="{{ report.get_absolute_url }}" class="btn btn-ep-outline btn-sm mt-2">View report</a>'
+        );
+      {% endif %}
+    {% endfor %}
+
+    if (markers.getLayers().length > 0) {
+      map.fitBounds(markers.getBounds(), { padding: [40, 40] });
+    }
+  });
+</script>
 {% endblock %}

@@ -62,6 +62,33 @@
 
         <hr class="my-4">
 
+        <div class="row g-3 mb-4">
+          <div class="col-12">
+            {% if user.is_authenticated %}
+              {% if not user_participation or user_participation.status == "cancelled" %}
+                {% if activity.is_future and not activity.is_full %}
+                  <form method="post" action="{% url 'activities:participate' activity.pk %}">
+                    {% csrf_token %}
+                    <button class="btn btn-ep-primary px-4" type="submit">
+                      <i class="bi bi-calendar-plus me-1"></i> Join activity
+                    </button>
+                  </form>
+                {% elif not activity.is_future %}
+                  <span class="badge bg-warning text-dark">Participation closed (activity has started or passed).</span>
+                {% else %}
+                  <span class="badge bg-danger">Activity full</span>
+                {% endif %}
+              {% elif user_participation.status == "registered" %}
+                <span class="badge bg-info text-dark">You are registered for this activity.</span>
+              {% endif %}
+            {% else %}
+              <a class="btn btn-ep-outline px-4" href="{% url 'login' %}?next={{ request.path }}">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Log in to join
+              </a>
+            {% endif %}
+          </div>
+        </div>
+
         <div class="row">
           <div class="col-12">
             <h5 class="fw-bold mb-3">Activity details</h5>
